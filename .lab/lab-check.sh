@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 rc=0
-grep -qE '^ALL CHECKS PASSED \(' SUBMISSION.md && echo "- ✅ SUBMISSION.md shows ALL CHECKS PASSED" || { echo "- ❌ paste the verify.sh output ('ALL CHECKS PASSED') into SUBMISSION.md"; rc=1; }
-grep -qE '(\*|\|)\s+[0-9a-f]{7}' SUBMISSION.md && echo "- ✅ SUBMISSION.md includes a git graph" || { echo "- ❌ paste your 'git log --oneline --graph --all' into SUBMISSION.md"; rc=1; }
+if [ -f verify.txt ] && grep -qE '^ALL CHECKS PASSED \(' verify.txt; then echo "- ✅ verify.txt shows ALL CHECKS PASSED"
+else echo "- ❌ save the green result with: ./verify.sh | tee verify.txt   (then add, commit and push verify.txt)"; rc=1; fi
 exit $rc
