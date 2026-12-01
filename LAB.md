@@ -1,17 +1,14 @@
 # LAB | Git Flow: The Release Train
 
+**In short:** you ship a new version of an app with Git Flow, a common way of organising branches, while two teammates (played by a script) keep pushing work. Then you fix a production bug without shipping their unfinished work.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| a team repository with `main` and `develop`, and teammates who keep pushing | release `1.1.0` and hotfix `1.1.1` tagged and merged the right way, a history you can explain, and a green `verify.txt` |
+
 ## The situation
 
-```text
-DEPARTURES                                                   Clippy 1.1.0
-TRAIN              FROM        TO          STATUS
-feature/*          develop     develop     keeps arriving (Priya and Tomas)
-release/1.1.0      develop     main        you are the driver
-hotfix/*           main        main + develop   only if something burns
-Rule of the line   : do not lose anyone's work, do not ship anything unfinished
-```
-
-Maya, the lead, has handed you the keys: *"This week you ship Clippy 1.1.0. We use Git Flow: `develop` for work in progress, `main` for what customers run, and feature, release and hotfix branches in between. Priya and Tomas keep pushing while you work."* Everything runs on your machine: a local `origin` plays the part of GitHub, and a script plays your teammates.
+This week you ship Clippy 1.1.0. The team uses **Git Flow**: `develop` for work in progress, `main` for what customers run, and short-lived feature, release and hotfix branches in between. Priya and Tomas keep pushing while you work. Everything runs on your machine: a local `origin` plays the part of GitHub, and a script plays your teammates.
 
 > **Your mission**
 > - Build a feature on its own branch and keep up with a `develop` that keeps moving
@@ -307,7 +304,7 @@ The newest line is `WIP: premium plans experiment`: unfinished work, now on `dev
 git switch -c hotfix/1.1.1 main
 ```
 
-**Step 2. Fix the bug.** Open `app.py` in your editor. `healthz()` always answers `"ok"`. Make it depend on a check, and add that check as a new function **at the end of the file**:
+**Step 2. Fix the bug.** Open `app.py` with `nano app.py` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes). `healthz()` always answers `"ok"`. Make it depend on a check, and add that check as a new function **at the end of the file**:
 
 - in `healthz()`, change `"ok"` to `"ok" if storage_ok() else "degraded"`
 - at the very end of `app.py`, add:
