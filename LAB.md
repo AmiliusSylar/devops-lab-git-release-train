@@ -51,8 +51,8 @@ git log --oneline --graph --all   # the whole map, newest commit first
 
 | | Folder | What it is | What you run there |
 |-|--------|-----------|--------------------|
-| **Terminal A** | this lab repository (`devops-lab-git-release-train`) | your fork: the helper scripts, and the file you hand in | `./setup.sh`, `./teammate.sh`, `./verify.sh`, `./teardown.sh` |
-| **Terminal B** | `~/git-lab/clippy` | the team's project, which `setup.sh` creates for you: the story happens here | every `git` command of the lab, and editing `app.py` |
+| **Terminal A** | this lab repository (`devops-lab-git-release-train`) | your fork: the helper scripts, and the file you hand in | `./setup.sh`, `./teammate.sh`, `./verify.sh`, `./teardown.sh`, and the final commit of `verify.txt` |
+| **Terminal B** | `~/git-lab/clippy` | the team's project, which `setup.sh` creates for you: the story happens here | every `git` command of Parts 1 to 4, and editing `app.py` |
 
 Why two? Your Git practice (branches, merges, tags) must happen in the team's project, not in your fork, and the helper scripts live in your fork. Two tabs mean you never have to `cd` back and forth. If you are ever unsure where you are, type `pwd`. Open a second tab now (Windows Terminal `Ctrl+Shift+T`, Mac Terminal `Cmd+T`, then go into your Ubuntu environment as usual).
 
