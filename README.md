@@ -70,7 +70,14 @@ git status                        # which branch, and what changed?
 git log --oneline --graph --all   # the whole map, newest commit first
 ```
 
-**Two terminals.** You work in two folders: **terminal A** in this lab repository (for the helper scripts), **terminal B** in the team repository that `setup.sh` creates. Open a second tab now (Windows Terminal `Ctrl+Shift+T`, Mac Terminal `Cmd+T`, then go into your Ubuntu environment as usual).
+**Two terminals.** This lab uses **two different Git repositories**, so you keep one terminal open in each:
+
+| | Folder | What it is | What you run there |
+|-|--------|-----------|--------------------|
+| **Terminal A** | this lab repository (`devops-lab-git-release-train`) | your fork: the helper scripts, and the file you hand in | `./setup.sh`, `./teammate.sh`, `./verify.sh`, `./teardown.sh` |
+| **Terminal B** | `~/git-lab/clippy` | the team's project, which `setup.sh` creates for you: the story happens here | every `git` command of the lab, and editing `app.py` |
+
+Why two? Your Git practice (branches, merges, tags) must happen in the team's project, not in your fork, and the helper scripts live in your fork. Two tabs mean you never have to `cd` back and forth. If you are ever unsure where you are, type `pwd`. Open a second tab now (Windows Terminal `Ctrl+Shift+T`, Mac Terminal `Cmd+T`, then go into your Ubuntu environment as usual).
 
 **Set your name once**, if you never did (Git writes it into every commit):
 
@@ -99,7 +106,7 @@ It ends with:
 Ready. Your working copy is: /home/you/git-lab/clippy   (origin is /home/you/git-lab/origin.git)
 ```
 
-In **terminal B**, go to the team's working copy. **Do all Git work in terminal B.**
+Now switch to **terminal B** (the second tab) and go to the team's working copy that `setup.sh` just created. **Do all Git work in terminal B.**
 
 ```bash
 cd ~/git-lab/clippy
@@ -171,7 +178,7 @@ git status
 
 `switch -c NAME develop` creates a new branch called NAME, starting from `develop`, and moves you onto it. You should see `Switched to a new branch 'feature/qr-codes'` and `On branch feature/qr-codes`.
 
-**Step 2. Two commits.** Create a file `qr.py` with a tiny function. You can use your editor, or this command (`printf` writes the text into the file):
+**Step 2. Two commits.** In terminal B, create a file `qr.py` with a tiny function. You can use your editor, or this command (`printf` writes the text into the file):
 
 ```bash
 printf 'def qr(code):\n    return code\n' > qr.py
@@ -269,7 +276,7 @@ git push origin develop
 
 ## Part 3 - The release train: 1.1.0
 
-On a release branch you only polish (version number, changelog), never add features.
+This whole part happens in **terminal B**. On a release branch you only polish (version number, changelog), never add features.
 
 **Step 1. Cut the release branch and bump the version.**
 
@@ -335,7 +342,7 @@ The newest line is `WIP: premium plans experiment`: unfinished work, now on `dev
 git switch -c hotfix/1.1.1 main
 ```
 
-**Step 2. Fix the bug.** Open `app.py` with `nano app.py` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes). `healthz()` always answers `"ok"`. Make it depend on a check, and add that check as a new function **at the end of the file**:
+**Step 2. Fix the bug.** In **terminal B** (`~/git-lab/clippy`, where `app.py` lives), open `app.py` with `nano app.py` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes). `healthz()` always answers `"ok"`. Make it depend on a check, and add that check as a new function **at the end of the file**:
 
 - in `healthz()`, change `"ok"` to `"ok" if storage_ok() else "degraded"`
 - at the very end of `app.py`, add:
@@ -418,6 +425,7 @@ The last command now prints nothing: `develop` has every fix that `main` has.
 > |---------|----------|---------|
 > | `fatal: not a git repository` | you are in the wrong folder | `cd ~/git-lab/clippy` (terminal B) |
 > | `./teammate.sh: No such file or directory` | you are in the team repo, not the lab repo | use terminal A |
+> | `nano app.py` opens an empty file, or `app.py` is not found | you are in the lab folder (terminal A), where there is no `app.py` | close nano without saving (`Ctrl+X`, then `N`), and use terminal B: `cd ~/git-lab/clippy` |
 > | `error: Your local changes ... would be overwritten` | you have unsaved work on this branch | `git status`, then commit it (or ask for help before deleting anything) |
 > | `fatal: a branch named '...' already exists` | you created it before | `git switch NAME` instead of `git switch -c NAME` |
 > | a merge went wrong and you want to start it again | | `git merge --abort` puts everything back as it was before the merge |
@@ -428,7 +436,7 @@ The last command now prints nothing: `develop` has every fix that `main` has.
 
 <p align="center"><img src="assets/gifs/verify.gif?v=0871a745" width="640" alt="Terminal recording: verify.sh ending with ALL CHECKS PASSED 15 of 15"></p>
 
-In **terminal A**:
+Switch to **terminal A** (the lab folder: the checker lives there, and it reads the team's history by itself):
 
 ```bash
 ./verify.sh
@@ -454,7 +462,7 @@ Leftovers keep doors open and pollute the next lab. Removing what you created is
 
 Do this **last**, after `verify.sh` is green and your files are pushed (once you tear down, the lab can no longer be verified).
 
-1. Run `./teardown.sh`. It deletes `~/git-lab` (the fake origin and your working copy).
+1. In **terminal A** (the lab folder), run `./teardown.sh`. It deletes `~/git-lab` (the fake origin and your working copy). You can close terminal B.
 2. Make sure everything you want to keep is already committed in **this** repository.
 
 Then run the proof:
