@@ -63,13 +63,7 @@ Maya, the lead, has handed you the keys: *"This week you ship Clippy 1.1.0. We u
 
 **Git Flow**, the way this team works, is just a set of rules about branches:
 
-```text
-main     ●──────────────●─────────────────●        what customers run (only releases and hotfixes land here)
-          \            / \               /
-develop    ●──●──●────●───●──●──────────●──        work in progress (features land here)
-               \    /     \  /
-feature/*       ●──●   release/1.1.0
-```
+![Git Flow: feature branches merge into develop, a release branch goes from develop to main with a version tag, and fixes are brought back into develop](assets/chart-git-flow.png)
 
 Three commands tell you where you are, at any time. Use them often:
 
