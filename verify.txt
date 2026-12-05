@@ -1,0 +1,21 @@
+== Your feature ==
+PASS  a feature branch commit by you is in develop (not Priya, Tomas, Maya)
+PASS  your feature was merged with a merge commit (--no-ff)
+PASS  Priya's 'Add rate limiting' is still in develop (nobody lost work)
+== Release 1.1.0 ==
+PASS  tag v1.1.0 exists and is annotated
+PASS  v1.1.0 contains your feature and Priya's rate limiting
+PASS  VERSION is 1.1.0 at the tag
+PASS  main points at a release (merge commit from the release branch)
+== Hotfix 1.1.1 ==
+PASS  tag v1.1.1 exists and is annotated
+PASS  v1.1.1 is built on v1.1.0 (hotfix from main)
+PASS  VERSION is 1.1.1 at the tag
+PASS  the hotfix did NOT ship Tomas's unfinished premium plans
+PASS  the hotfix touched app.py (the bug fix itself)
+PASS  main is at v1.1.1
+== The step everybody forgets ==
+PASS  the hotfix is also in develop (git log develop..main --no-merges is empty)
+PASS  Tomas's WIP is still in develop (you did not drop it)
+
+ALL CHECKS PASSED (15/15)
